@@ -1,0 +1,44 @@
+@model IEnumerable<HotelManagement.Payment.Payments>
+
+@{
+    ViewData["Title"] = "Payments & Billing";
+}
+
+<div class="luxury-card">
+    <div class="page-header-row">
+        <div>
+            <span class="page-badge">FINANCIAL LEDGER</span>
+            <h2 class="mb-0">Payments & Invoices</h2>
+        </div>
+        <a asp-action="Create" class="btn-gold">+ Record Payment</a>
+    </div>
+
+    <table class="table-luxury">
+        <thead>
+            <tr>
+                <th>Receipt #</th>
+                <th>@Html.DisplayNameFor(model => model.GuestName)</th>
+                <th>@Html.DisplayNameFor(model => model.PaymentMethod)</th>
+                <th>@Html.DisplayNameFor(model => model.Amount)</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><strong>#INV-@item.Id.ToString("D4")</strong></td>
+                    <td>@Html.DisplayFor(modelItem => item.GuestName)</td>
+                    <td><span class="badge-status">@Html.DisplayFor(modelItem => item.PaymentMethod)</span></td>
+                    <td><strong>₹@item.Amount.ToString("N2")</strong></td>
+                    <td class="action-links">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="action-edit">Edit</a>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="action-details">Details</a>
+                        <a asp-action="Receipt" asp-route-id="@item.Id" class="action-details">Receipt</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="action-delete">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

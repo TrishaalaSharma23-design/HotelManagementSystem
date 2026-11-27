@@ -1,0 +1,180 @@
+﻿@model HotelManagement.Models.DashboardViewModel
+
+@{
+    ViewData["Title"] = "Executive Dashboard";
+}
+
+<div class="luxury-card text-center" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #ffffff; border: none;">
+    <span class="page-badge" style="background: rgba(197, 157, 95, 0.2); color: #e2c08d;">HOSPITALITY COMMAND CENTER</span>
+    <h1 style="color: #ffffff; font-size: 2.4rem; margin-top: 0.4rem;">Welcome to Grand<span style="color: #c59d5f;">Stay</span> Hotel</h1>
+    <p style="color: #cbd5e1; max-width: 620px; margin: 0.6rem auto 1.5rem auto;">
+        Live property overview, occupancy analytics, and front-desk reservation management.
+    </p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a asp-controller="Bookings" asp-action="Create" class="btn-gold">+ New Reservation</a>
+        <a asp-controller="Guests" asp-action="Create" class="btn-secondary-soft">Register Guest</a>
+        <a asp-controller="Payments" asp-action="Create" class="btn-secondary-soft">Record Payment</a>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3 col-sm-6">
+        <div class="luxury-card h-100 mb-0" style="padding: 1.6rem; border-left: 4px solid #c59d5f;">
+            <div style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b;">Total Revenue</div>
+            <div style="font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: #0f172a; margin: 0.35rem 0;">
+                ₹@Model.TotalRevenue.ToString("N0")
+            </div>
+            <span class="badge-status">Verified Collections</span>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+        <div class="luxury-card h-100 mb-0" style="padding: 1.6rem; border-left: 4px solid #0f172a;">
+            <div style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b;">Active Bookings</div>
+            <div style="font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: #0f172a; margin: 0.35rem 0;">
+                @Model.TotalBookings
+            </div>
+            <small style="color: #64748b;">Total reservations logged</small>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+        <div class="luxury-card h-100 mb-0" style="padding: 1.6rem; border-left: 4px solid #10b981;">
+            <div style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b;">Available Rooms</div>
+            <div style="font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: #0f172a; margin: 0.35rem 0;">
+                @Model.AvailableRooms <span style="font-size: 1rem; color: #64748b;">/ @Model.TotalRooms</span>
+            </div>
+            <small style="color: #059669; font-weight: 600;">Ready for immediate check-in</small>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6">
+        <div class="luxury-card h-100 mb-0" style="padding: 1.6rem; border-left: 4px solid #3b82f6;">
+            <div style="font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b;">Registered Guests</div>
+            <div style="font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: #0f172a; margin: 0.35rem 0;">
+                @Model.TotalGuests
+            </div>
+            <small style="color: #64748b;">VIP & standard profiles</small>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-5">
+        <div class="luxury-card h-100 mb-0">
+            <span class="page-badge">LIVE ANALYTICS</span>
+            <h3 class="mb-3">Room Occupancy</h3>
+            <div style="max-width: 260px; margin: 1.25rem auto;">
+                <canvas id="occupancyChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="luxury-card h-100 mb-0">
+            <div class="page-header-row">
+                <div>
+                    <span class="page-badge">FRONT DESK FEED</span>
+                    <h3 class="mb-0">Recent Bookings</h3>
+                </div>
+                <a asp-controller="Bookings" asp-action="Index" class="btn-secondary-soft">View All</a>
+            </div>
+
+            @if (Model.RecentBookings.Any())
+            {
+                <table class="table-luxury">
+                    <thead>
+                        <tr>
+                            <th>Booking ID</th>
+                            <th>Guest</th>
+                            <th>Room Type</th>
+                            <th>Check-In</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.RecentBookings)
+                        {
+                            <tr>
+                                <td><strong>#@item.Id</strong></td>
+                                <td>@item.FirstName @item.LastName</td>
+                                <td>@item.RoomType</td>
+                                <td>@item.CheckInDate.ToShortDateString()</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <p class="text-muted mb-0">No bookings recorded yet. Click <strong>+ New Reservation</strong> above to create your first booking.</p>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="luxury-card">
+    <div class="page-header-row">
+        <div>
+            <span class="page-badge">ACCOMMODATIONS</span>
+            <h2 class="mb-0">Signature Suites & Rooms</h2>
+        </div>
+        <a asp-controller="Rooms" asp-action="Index" class="btn-gold">Manage Inventory</a>
+    </div>
+
+    <div class="room-grid">
+        <div class="room-card-item">
+            <img src="~/images/delux.jpg" alt="Royal Deluxe Suite" />
+            <div class="room-card-body">
+                <h4 class="room-card-title">Royal Deluxe Suite</h4>
+                <p style="color: #64748b; font-size: 0.92rem;">Panoramic skyline views, king-sized plush bedding, private lounge, and complimentary concierge service.</p>
+                <a asp-controller="Bookings" asp-action="Create" class="btn-gold mt-auto">Book Suite</a>
+            </div>
+        </div>
+
+        <div class="room-card-item">
+            <img src="~/images/double.jpg" alt="Executive Double Room" />
+            <div class="room-card-body">
+                <h4 class="room-card-title">Executive Double Room</h4>
+                <p style="color: #64748b; font-size: 0.92rem;">Designed for business and leisure travelers with dedicated workspace, high-speed fiber Wi-Fi, and rain shower.</p>
+                <a asp-controller="Bookings" asp-action="Create" class="btn-gold mt-auto">Book Room</a>
+            </div>
+        </div>
+
+        <div class="room-card-item">
+            <img src="~/images/Single.jpg" alt="Classic Premier Single" />
+            <div class="room-card-body">
+                <h4 class="room-card-title">Classic Premier Single</h4>
+                <p style="color: #64748b; font-size: 0.92rem;">Quiet, refined comfort featuring curated artwork, espresso bar, and 24-hour in-room dining.</p>
+                <a asp-controller="Bookings" asp-action="Create" class="btn-gold mt-auto">Book Room</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('occupancyChart');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Available Rooms', 'Occupied Rooms'],
+                datasets: [{
+                    data: [@Model.AvailableRooms, @Model.OccupiedRooms],
+                    backgroundColor: ['#c59d5f', '#0f172a'],
+                    borderWidth: 0,
+                    hoverOffset: 6
+                }]
+            },
+            options: {
+                cutout: '72%',
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { padding: 18, font: { family: 'Plus Jakarta Sans', weight: '600' } }
+                    }
+                }
+            }
+        });
+    </script>
+}

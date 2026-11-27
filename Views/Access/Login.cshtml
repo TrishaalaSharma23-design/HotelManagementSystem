@@ -1,0 +1,173 @@
+﻿@model HotelManagement.Models.VMLogin;
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign In | GrandStay Hotel</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                padding: 0;
+                min-height: 100vh;
+                font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+                background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(30, 41, 59, 0.82)), url('/images/hotel.jpg') center/cover no-repeat fixed;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .login-wrapper {
+                width: 100%;
+                padding: 24px;
+                display: flex;
+                justify-content: center;
+            }
+
+            .login-card {
+                width: 100%;
+                max-width: 430px;
+                background: #ffffff;
+                border-radius: 16px;
+                padding: 44px 38px;
+                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+            }
+
+            .brand-logo {
+                text-align: center;
+                font-family: 'Playfair Display', Georgia, serif;
+                font-size: 26px;
+                font-weight: 700;
+                color: #0f172a;
+                margin-bottom: 6px;
+            }
+
+                .brand-logo span {
+                    color: #c59d5f;
+                }
+
+            .login-subtitle {
+                text-align: center;
+                font-size: 13.5px;
+                color: #64748b;
+                margin-bottom: 28px;
+            }
+
+            .divider-gold {
+                width: 48px;
+                height: 2px;
+                background: #c59d5f;
+                margin: 12px auto 14px auto;
+                border-radius: 2px;
+            }
+
+            .form-group {
+                margin-bottom: 18px;
+            }
+
+                .form-group label {
+                    display: block;
+                    font-size: 13px;
+                    font-weight: 600;
+                    color: #1e293b;
+                    margin-bottom: 6px;
+                    letter-spacing: 0.02em;
+                }
+
+            .form-control {
+                height: 46px;
+                border-radius: 10px;
+                border: 1.5px solid #e2e8f0;
+                background-color: #f8fafc;
+                color: #0f172a;
+                font-size: 14.5px;
+                padding: 10px 14px;
+                transition: all 0.2s ease;
+            }
+
+                .form-control:focus {
+                    background-color: #ffffff;
+                    border-color: #c59d5f;
+                    box-shadow: 0 0 0 4px rgba(197, 157, 95, 0.18);
+                    outline: none;
+                }
+
+            .btn-signin {
+                width: 100%;
+                height: 48px;
+                margin-top: 8px;
+                background: #0f172a;
+                color: #ffffff;
+                font-weight: 600;
+                font-size: 15px;
+                letter-spacing: 0.03em;
+                border: none;
+                border-radius: 10px;
+                cursor: pointer;
+                transition: all 0.22s ease;
+                box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+            }
+
+                .btn-signin:hover,
+                .btn-signin:focus {
+                    background: #c59d5f;
+                    color: #ffffff;
+                    transform: translateY(-1px);
+                    box-shadow: 0 8px 20px rgba(197, 157, 95, 0.35);
+                }
+
+            .validation-msg {
+                display: block;
+                margin-top: 16px;
+                padding: 10px 12px;
+                background-color: #fef2f2;
+                color: #b91c1c;
+                border: 1px solid #fecaca;
+                border-radius: 8px;
+                font-size: 13.5px;
+                text-align: center;
+            }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="brand-logo">Grand<span>Stay</span> Hotel</div>
+            <div class="divider-gold"></div>
+            <p class="login-subtitle">Administration &amp; Front Desk Portal</p>
+
+            @using (Html.BeginForm("Login", "Access", FormMethod.Post))
+            {
+                <div class="form-group">
+                    <label for="Email">Email Address</label>
+                    @Html.TextBoxFor(m => m.Email, new { @class = "form-control", @placeholder = "admin@gmail.com", @required = true })
+                </div>
+
+                <div class="form-group">
+                    <label for="Password">Password</label>
+                    @Html.PasswordFor(m => m.Password, new { @class = "form-control", @placeholder = "Enter your password", @required = true })
+                </div>
+
+                <button type="submit" class="btn-signin">Sign In to Portal</button>
+
+                @if (ViewData["ValidateMessage"] != null)
+                {
+                    <label class="validation-msg">@ViewData["ValidateMessage"]</label>
+                }
+            }
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+@model HotelManagement.Booking.Bookings
+
+@{
+    ViewData["Title"] = "Create Booking";
+}
+
+<div class="luxury-card col-md-8 mx-auto">
+    <div class="page-header-row">
+        <div>
+            <h2>Create New Booking</h2>
+            <p class="text-muted mb-0">Assign a room reservation to a guest</p>
+        </div>
+        <a asp-action="Index" class="btn-secondary-soft">Back to List</a>
+    </div>
+
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="row g-3">
+            <div class="col-md-6 form-group">
+                <label asp-for="FirstName" class="control-label">First Name</label>
+                <input asp-for="FirstName" class="form-control" />
+                <span asp-validation-for="FirstName" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 form-group">
+                <label asp-for="LastName" class="control-label">Last Name</label>
+                <input asp-for="LastName" class="form-control" />
+                <span asp-validation-for="LastName" class="text-danger"></span>
+            </div>
+            <div class="col-12 form-group">
+                <label asp-for="RoomType" class="control-label">Room Type</label>
+                <input asp-for="RoomType" class="form-control" />
+                <span asp-validation-for="RoomType" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 form-group">
+                <label asp-for="CheckInDate" class="control-label">Check-In Date</label>
+                <input asp-for="CheckInDate" type="date" class="form-control" />
+                <span asp-validation-for="CheckInDate" class="text-danger"></span>
+            </div>
+            <div class="col-md-6 form-group">
+                <label asp-for="CheckOutDate" class="control-label">Check-Out Date</label>
+                <input asp-for="CheckOutDate" type="date" class="form-control" />
+                <span asp-validation-for="CheckOutDate" class="text-danger"></span>
+            </div>
+            <div class="col-12 mt-4">
+                <input type="submit" value="Confirm Booking" class="btn-gold" />
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

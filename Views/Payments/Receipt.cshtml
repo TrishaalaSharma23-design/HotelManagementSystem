@@ -1,0 +1,47 @@
+﻿@model HotelManagement.Payment.Payments
+
+@{
+    ViewData["Title"] = "Official Guest Invoice";
+}
+
+<div class="luxury-card" id="invoice-area" style="max-width: 760px; margin: 0 auto; border-top: 5px solid #c59d5f;">
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 pb-4 mb-4" style="border-bottom: 1px solid #e2e8f0;">
+        <div>
+            <span class="page-badge">OFFICIAL TAX INVOICE & FOLIO</span>
+            <h2 class="mb-1" style="font-size: 2rem;">Grand<span style="color: #c59d5f;">Stay</span> Hotel</h2>
+            <p class="text-muted mb-0" style="font-size: 0.88rem;">Luxury Hospitality & Suites • Front Desk Billing</p>
+        </div>
+        <div class="text-md-end">
+            <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b;">Receipt No.</div>
+            <div style="font-size: 1.35rem; font-weight: 700; color: #0f172a;">#INV-@Model.Id.ToString("D5")</div>
+            <span class="badge-status mt-1">PAID IN FULL</span>
+        </div>
+    </div>
+
+    <dl class="row">
+        <dt class="col-sm-4">Guest Name</dt>
+        <dd class="col-sm-8">@Model.GuestName</dd>
+
+        <dt class="col-sm-4">Payment Method</dt>
+        <dd class="col-sm-8">@Model.PaymentMethod</dd>
+
+        <dt class="col-sm-4">Issued On</dt>
+        <dd class="col-sm-8">@DateTime.Now.ToString("dd MMM yyyy")</dd>
+
+        <dt class="col-sm-4">Total Amount Settled</dt>
+        <dd class="col-sm-8" style="font-size: 1.25rem; font-weight: 700; color: #0f172a;">₹@Model.Amount.ToString("N2")</dd>
+    </dl>
+
+    <div class="d-flex justify-content-between align-items-center mt-4 pt-3 no-print">
+        <a asp-action="Index" class="btn-secondary-soft">← Back to Payments</a>
+        <button onclick="window.print()" class="btn-gold">Print / Save PDF Invoice</button>
+    </div>
+</div>
+
+<style>
+    @@media print {
+        header, footer, .no-print { display: none !important; }
+        body { background: #ffffff !important; }
+        .luxury-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+</style>

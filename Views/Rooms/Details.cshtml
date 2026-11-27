@@ -1,0 +1,22 @@
+@model HotelManagement.Room.Rooms
+
+@{
+    ViewData["Title"] = "Room Details";
+}
+
+<div class="luxury-card col-md-6 mx-auto">
+    <div class="page-header-row">
+        <div>
+            <h2>Room Details</h2>
+            <p class="text-muted mb-0">Overview of room #@Model.Id</p>
+        </div>
+        <a asp-action="Index" class="btn-secondary-soft">Back to List</a>
+    </div>
+
+    <div class="mb-4">
+        <p><strong>Room Type:</strong> @Model.RoomType</p>
+        <p><strong>Status:</strong> @Model.Status</p>
+    </div>
+
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn-gold">Edit Room</a>
+</div>

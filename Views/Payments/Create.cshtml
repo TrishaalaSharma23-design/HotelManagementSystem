@@ -1,0 +1,39 @@
+@model HotelManagement.Payment.Payments
+
+@{
+    ViewData["Title"] = "Record Payment";
+}
+
+<div class="luxury-card col-md-6 mx-auto">
+    <div class="page-header-row">
+        <div>
+            <h2>Record Payment</h2>
+            <p class="text-muted mb-0">Record a payment transaction</p>
+        </div>
+        <a asp-action="Index" class="btn-secondary-soft">Back to List</a>
+    </div>
+
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <div class="form-group mb-3">
+            <label asp-for="GuestName" class="control-label">Guest Name</label>
+            <input asp-for="GuestName" class="form-control" placeholder="e.g. David Roy" />
+            <span asp-validation-for="GuestName" class="text-danger"></span>
+        </div>
+        <div class="form-group mb-3">
+            <label asp-for="PaymentMethod" class="control-label">Payment Method</label>
+            <input asp-for="PaymentMethod" class="form-control" placeholder="e.g. Credit Card, Cash, UPI" />
+            <span asp-validation-for="PaymentMethod" class="text-danger"></span>
+        </div>
+        <div class="form-group mb-4">
+            <label asp-for="Amount" class="control-label">Amount</label>
+            <input asp-for="Amount" type="number" step="0.01" class="form-control" placeholder="0.00" />
+            <span asp-validation-for="Amount" class="text-danger"></span>
+        </div>
+        <input type="submit" value="Submit Payment" class="btn-gold" />
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
